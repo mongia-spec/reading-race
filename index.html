@@ -338,11 +338,9 @@ td input,th input{width:20px;height:20px;accent-color:var(--teal)}
   <div class="ig-card">
     <h2 id="igGateT">🏁 سباق القراءة</h2>
     <p>أهلًا بكم! هذه اللعبة هدية مجانية من <b>الأستاذة منجية عادل</b> لأطفالكم.</p>
-    <p class="ig-step">الخطوة 1: تابعوا حسابها على إنستغرام لتصلكم الألعاب الجديدة</p>
+    <p class="ig-step">تابعوا حسابها على إنستغرام لتصلكم الألعاب الجديدة (اختياري)</p>
     <a class="ig-follow" id="igFollow" href="https://www.instagram.com/ostatha.mongia/" target="_blank" rel="noopener">📸 متابعة ‎@ostatha.mongia</a>
-    <p class="ig-step">الخطوة 2: ابدأوا اللعب</p>
-    <button class="ig-play" id="igPlay" type="button" disabled>🔒 ابدأ اللعب</button>
-    <p class="ig-note">يُفتح زر اللعب بعد الضغط على زر المتابعة</p>
+    <button class="ig-play" id="igPlay" type="button">🏁 ابدأ اللعب</button>
   </div>
 </div>
 <script>
@@ -354,9 +352,8 @@ td input,th input{width:20px;height:20px;accent-color:var(--teal)}
   f.addEventListener('click',function(){
     try{localStorage.setItem(K,'1')}catch(e){}
     ev('instagram-click','الضغط على متابعة إنستغرام');
-    setTimeout(function(){b.disabled=false;b.textContent='✅ شكرًا! ابدأ اللعب';},1500);
   });
-  b.addEventListener('click',function(){if(!b.disabled)g.hidden=true;});
+  b.addEventListener('click',function(){g.hidden=true;});
 })();
 </script>
 
