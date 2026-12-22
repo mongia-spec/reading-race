@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المسبحة</title>
+<meta name="theme-color" content="#0b3b36">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="المسبحة"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta property="og:title" content="المسبحة"><meta property="og:description" content="مسبحة إلكترونية مع الأذكار والأدعية ومفكرة">
+<style>
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(amiri-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(amiri-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(amiri-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(tajawal-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:500;font-display:swap;src:url(tajawal-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Tajawal;font-weight:700;font-display:swap;src:url(tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--bg:#0b3b36;--deep:#072a27;--ink:#fffaf0;--soft:#cfe3dc;--gold:#e6c98f;--line:#3d7a71}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:24px;background:none;cursor:pointer}
+input,textarea{width:100%;font-size:17px;border:1.5px solid var(--line);border-radius:16px;background:var(--deep);padding:10px 14px}
+textarea{min-height:150px;line-height:1.8;resize:vertical}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.full,[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0b3b36;font-weight:700}
+main{max-width:600px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(96px + env(safe-area-inset-bottom,0px))}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+h1,h2{font-family:Amiri,serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#home{text-align:center}
+#times{flex-wrap:nowrap;background:var(--deep);border-radius:26px;padding:4px;gap:0}
+#times button{flex:1;border-color:transparent;padding:4px;font-size:16px}
+#dhikr{font-size:34px;line-height:1.55;margin:10px 0 0;overflow-wrap:anywhere;white-space:pre-line}
+#dhikr.long{font-size:23px;line-height:1.8}
+#tap{display:block;position:relative;width:min(100%,430px);margin:0 auto;padding:0;border:0;border-radius:40px;user-select:none;-webkit-user-select:none}
+#tap svg{display:block;width:100%}
+#mid{position:absolute;inset:0 0 auto;height:78%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+#n{font-size:clamp(56px,18vw,80px);font-weight:700;line-height:1}
+#of{color:var(--soft)}
+#bar{height:5px;border-radius:3px;background:var(--deep);max-width:300px;margin:0 auto 6px;overflow:hidden}
+#bar i{display:block;height:100%;background:var(--gold);transition:width .2s}
+#msg{margin:0 0 10px;color:var(--soft)}
+#pin{margin-top:18px;background:var(--deep);border-radius:24px;padding:16px 18px}
+.dua{font:400 23px/2 Amiri,serif;white-space:pre-line;overflow-wrap:anywhere;margin:6px 0}
+h2{font-size:25px;line-height:1.5;color:var(--gold)}
+#looks button{display:inline-flex;align-items:center;gap:8px}
+#looks i{width:18px;height:18px;border-radius:50%}
+</style>
+<style>#inst{background:var(--gold);color:#0b3b36;border-radius:20px;padding:12px 16px;margin-bottom:12px;text-align:center}#inst p{margin:0 0 8px;font-weight:700}#inst button{border-color:#0b3b36}</style>
+<div id="inst" hidden><p id="im"></p><div class="row"><button id="ib">تثبيت التطبيق</button><button id="ix2">إخفاء</button></div></div>
+<section id="home">
+<div class="row" id="times"></div>
+<h1 id="dhikr"></h1>
+<button id="tap" aria-label="تسبيحة">
+<svg id="beads" viewBox="0 0 400 480" aria-hidden="true">
+<defs>
+<radialGradient id="g0" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".22" class="s1"/><stop offset=".7" class="s2"/><stop offset="1" class="s3"/></radialGradient>
+<radialGradient id="g1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fffbe9"/><stop offset=".3" stop-color="#f0d594"/><stop offset=".75" stop-color="#b98a3c"/><stop offset="1" stop-color="#76521c"/></radialGradient>
+<linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#8d6527"/><stop offset=".4" stop-color="#f3dba0"/><stop offset="1" stop-color="#8d6527"/></linearGradient>
+</defs>
+<circle cx="200" cy="188" r="152" fill="none" stroke="#c9a662" stroke-width="2.5"/>
+<g id="sh" fill="#04201d" opacity=".5"></g><g id="bd"></g>
+<path d="M200 350v28" stroke="#c9a662" stroke-width="4"/>
+<ellipse cx="200" cy="352" rx="15" ry="22" fill="url(#g1)"/><circle cx="200" cy="384" r="9" fill="url(#g0)"/>
+<path d="M190 392h20l3 14h-26z" fill="url(#g2)"/>
+<path id="tas" fill="none" stroke="#e6c98f" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+<span id="mid"><span id="n">0</span><span id="of"></span></span>
+</button>
+<div id="bar"><i></i></div>
+<p id="msg" role="status"></p>
+<div class="row"><button id="undo">تراجع</button><button id="zero">من البداية</button></div>
+<div id="pin"><h2 id="pt"></h2><p class="dua" id="px"></p></div>
+<div class="row" id="looks" style="margin-top:18px"></div>
+</section>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.top h2{font-size:32px;color:var(--ink)}
+article{background:var(--deep);border-radius:22px;padding:14px 18px;margin-bottom:12px}
+article.sel{outline:2px solid var(--gold)}
+article .dua{margin:0}
+article small{color:var(--soft);font-size:15px}
+article .row{justify-content:flex-start;margin-top:10px}
+.none{color:var(--soft);text-align:center;padding:40px 0}
+summary{min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--soft);cursor:pointer}
+</style>
+<section id="listv" hidden>
+<div class="top"><h2 id="lt"></h2><button class="full" id="add"></button></div>
+<div id="items"></div>
+<details id="bk"><summary>نسخة احتياطية</summary>
+<p>المحتوى محفوظ على هذا الجهاز فقط. لنقله إلى جهاز آخر: نسخ النص هنا، ثم لصقه هناك في الخانة واستعادته.</p>
+<textarea id="bt" aria-label="نص النسخة الاحتياطية" style="min-height:90px"></textarea>
+<div class="row" style="margin-top:8px"><button id="bc">نسخ محتواي</button><button id="br">استعادة</button></div><p id="bm" role="status"></p></details>
+</section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--deep);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:145px;border:0;padding:4px}
+dialog{width:min(560px,calc(100% - 24px));max-height:92%;overflow:auto;border:1.5px solid var(--line);border-radius:26px;background:var(--bg);color:var(--ink);padding:18px}
+dialog::backdrop{background:#021513cc}
+dialog label{display:block;margin:12px 0 4px}
+dialog .row{margin-top:14px}
+#del{color:#ffc9b8;border-color:#a8604c}
+</style>
+<nav id="nav" aria-label="الأقسام"></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="fm">
+<h2 id="dt"></h2>
+<div id="ft"><label for="it">العنوان</label><input id="it" maxlength="80"></div>
+<label for="ix" id="lx">النص</label><textarea id="ix" required></textarea>
+<div id="fc"><label for="ic">العدد</label><input id="ic" type="number" inputmode="numeric" min="1" max="100000">
+<div class="row" id="pre"></div></div>
+<div class="row"><button class="full">حفظ</button><button type="button" id="can">إلغاء</button><button type="button" id="del">حذف</button></div>
+</form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='misbaha2',NS='http://www.w3.org/2000/svg';
+const W=['بعد الفجر','بعد العصر','قبل النوم'];
+const LOOK=[['فيروز','#8ff0e6','#1fa39c','#07514e'],['عقيق','#f3a08a','#a52a22','#4a0b0b'],['لؤلؤ','#fffdf6','#e2d6bf','#94856a']];
+const K={
+ dhikr:{nav:'الأذكار',add:'إضافة ذكر',edit:'تعديل الذكر',none:'لا أذكار بعد.'},
+ dua:{nav:'الأدعية',add:'إضافة دعاء',edit:'تعديل الدعاء',none:'لا أدعية بعد.'},
+ note:{nav:'المفكرة',add:'إضافة خاطرة',edit:'تعديل الخاطرة',none:'المفكرة فارغة، وهي مكان للخواطر والأفكار والنيّات.'}};
+const DUA='يا جامعَ الناسِ ليومٍ لا ريبَ فيه، رُدَّ علينا عبدَك فلان، واجمعْ شملَنا، وعطِّفْ قلبَه علينا برحمتِك يا أرحمَ الراحمين.\nاللهم كما رددتَ موسى إلى أمِّه، رُدَّه إلينا أحسنَ مما كان.\nاللهم حُلْ بينه وبين الخمر، وبين كلِّ خبيثٍ من الخبائث، إنك على ذلك قدير، وبالإجابة، نِعمَ المولى ونِعمَ النصير.';
+const base=[['إِنَّهُ عَلَى رَجْعِهِ لَقَادِرٌ',313],['سُبْحَانَ اللهِ',33],['الْحَمْدُ لِلَّهِ',33],['اللهُ أَكْبَرُ',33],['لَا إِلَهَ إِلَّا اللهُ',100],['أَسْتَغْفِرُ اللهَ',100],['اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',100]];
+let s={dhikr:base.map(([x,c],i)=>({id:'d'+i,x,c})),dua:[{id:'u0',t:'دعاء جمع الشمل',x:DUA}],note:[],cur:'d0',pin:'u0',t:0,cnt:{},day:'',sum:0,all:0,look:0};
+let view='home',ask='',ed=null,ok=true,pos=0,to=0,raf=0;
+// A devotional day runs until 3 am, so a late session before sleep is not cut at midnight
+const today=()=>{const d=new Date(Date.now()-3*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const cur=()=>s.dhikr.find(d=>d.id===s.cur)||s.dhikr[0],key=t=>cur().id+'-'+t,num=(t=s.t)=>s.cnt[key(t)]||0;
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const newId=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+// Corrected wording, also applied to a copy already saved on the device
+const FIX=[['واعطفْ قلبَه علينا برحمةٍ يا', 'وعطِّفْ قلبَه علينا برحمتِك يا'], ['كلِّ خبثٍ من', 'كلِّ خبيثٍ من']];
+// The strand: 33 beads slide round the loop; every 11th is gold
+const N=33,bd=[],sh=[];
+for(let i=0;i<N;i++)for(const [a,g] of [[sh,'sh'],[bd,'bd']]){
+  const c=document.createElementNS(NS,'circle');c.setAttribute('r',i%11?13.2:10.5);
+  if(g==='bd')c.setAttribute('fill',`url(#g${i%11?0:1})`);$(g).append(c);a.push(c)}
+$('tas').setAttribute('d',Array.from({length:11},(_,i)=>{const o=i-5;return `M${200+o*2} 406Q${200+o*3.4} 430 ${200+o*3+Math.sin(i*2)*2} ${466-Math.abs(o)*1.4}`}).join(''));
+function strand(){for(let i=0;i<N;i++){const a=Math.PI/2+(i+.5-pos)*2*Math.PI/N,x=200+152*Math.cos(a),y=188+152*Math.sin(a);
+  bd[i].setAttribute('cx',x);bd[i].setAttribute('cy',y);sh[i].setAttribute('cx',x+4);sh[i].setAttribute('cy',y+7)}}
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function slide(){raf=0;pos+=(to-pos)*.28;if(still.matches||Math.abs(to-pos)<.01)pos=to;else raf=requestAnimationFrame(slide);strand()}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));ok=true}catch(e){ok=false}draw()}
+function btn(txt,fn,c=''){const b=el('button',{textContent:txt,className:c});b.onclick=fn;return b}
+function go(v){view=v;ask='';draw();scrollTo(0,0)}
+function draw(){
+  const d=cur(),n=num();
+  $('home').hidden=view!=='home';$('listv').hidden=view==='home';
+  [...$('nav').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  [...$('times').children].forEach((b,i)=>{const m=num(i);b.textContent=W[i]+(m>=d.c?' ✓':m?' '+m:'');b.setAttribute('aria-pressed',i===s.t)});
+  $('dhikr').textContent=d.x;$('dhikr').className=d.x.length>70?'long':'';
+  $('n').textContent=n;$('of').textContent='من '+d.c;$('bar').firstChild.style.width=Math.min(100,n/d.c*100)+'%';
+  $('msg').textContent=!ok?'تعذّر الحفظ على هذا الجهاز':n>=d.c?'اكتمل العدد، تقبّل الله':s.sum?`تسبيحات اليوم: ${s.sum}`:'لمسة لكل تسبيحة';
+  $('undo').disabled=!n;$('zero').textContent=ask==='zero'?'تأكيد البدء من 0':'من البداية';$('zero').className=ask==='zero'||n>=d.c?'full':'';
+  const p=s.dua.find(u=>u.id===s.pin);$('pin').hidden=!p;if(p){$('pt').textContent=p.t||'الدعاء';$('px').textContent=p.x}
+  const L=LOOK[s.look]||LOOK[0];['s1','s2','s3'].forEach((c,i)=>document.querySelector('#g0 .'+c).setAttribute('stop-color',L[i+1]));
+  [...$('looks').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===s.look));
+  if(view!=='home')list();
+}
+function list(){
+  const k=K[view],a=s[view];$('lt').textContent=k.nav;$('add').textContent=k.add;$('bk').hidden=view!=='note';
+  $('items').replaceChildren(...(a.length?a.map(o=>{
+    const r=el('div',{className:'row'}),c=el('article');
+    if(o.t)c.append(el('h2',{textContent:o.t}));
+    c.append(el('p',{className:'dua',textContent:o.x}));
+    if(view==='dhikr'){c.append(el('small',{textContent:'العدد: '+o.c}));if(o.id===cur().id)c.className='sel';
+      r.append(btn('التسبيح به',()=>{s.cur=o.id;to=pos=num();strand();save();go('home')},'full'))}
+    if(view==='dua'){if(o.id===s.pin)c.className='sel';
+      r.append(btn(o.id===s.pin?'إخفاء من المسبحة':'عرض تحت المسبحة',()=>{s.pin=o.id===s.pin?'':o.id;save()}))}
+    if(view==='note')c.append(el('small',{textContent:new Date(o.at).toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}));
+    r.append(btn('تعديل',()=>open(o)));c.append(r);return c}):[el('p',{className:'none',textContent:k.none})]));
+}
+function open(o){
+  ed={k:view,id:o?.id||''};ask='';
+  $('dt').textContent=o?K[view].edit:K[view].add;$('ft').hidden=view==='dhikr';$('fc').hidden=view!=='dhikr';
+  $('it').value=o?.t||'';$('ix').value=o?.x||'';$('ic').value=o?.c||33;
+  $('del').hidden=!o||(view==='dhikr'&&s.dhikr.length<2);$('del').textContent='حذف';$('dlg').showModal();
+}
+$('fm').onsubmit=e=>{e.preventDefault();const x=$('ix').value.trim();if(!x)return;
+  const o={x};if(ed.k==='dhikr')o.c=Math.max(1,Math.min(100000,Math.round(+$('ic').value)||33));else o.t=$('it').value.trim();
+  const old=s[ed.k].find(i=>i.id===ed.id);
+  if(old)Object.assign(old,o);else{o.id=newId();if(ed.k==='note'){o.at=Date.now();s.note.unshift(o)}else s[ed.k].push(o)}
+  $('dlg').close();save()};
+$('can').onclick=()=>$('dlg').close();
+$('del').onclick=()=>{if(ask!=='del'){ask='del';$('del').textContent='تأكيد الحذف';return}
+  ask='';s[ed.k]=s[ed.k].filter(i=>i.id!==ed.id);$('dlg').close();save()};
+$('pre').append(...[33,100,313,1000].map(c=>{const b=btn(c,()=>$('ic').value=c);b.type='button';return b}));
+$('add').onclick=()=>open();
+$('nav').append(...[['home','المسبحة'],...Object.entries(K).map(([v,k])=>[v,k.nav])].map(([v,t])=>{const b=btn(t,()=>go(v));b.dataset.v=v;return b}));
+$('times').append(...W.map((w,i)=>btn(w,()=>{ask='';s.t=i;to=pos=num();strand();save()})));
+$('looks').append(...LOOK.map((l,i)=>{const b=btn('',()=>{s.look=i;save()});const c=el('i');c.style.background=`radial-gradient(circle at 35% 30%,#fff,${l[1]} 25%,${l[2]} 75%)`;b.append(c,l[0]);return b}));
+function step(d){s.cnt[key(s.t)]=num()+d;s.sum=Math.max(0,s.sum+d);s.all=Math.max(0,s.all+d);to+=d;if(!raf)raf=requestAnimationFrame(slide);save()}
+$('tap').onclick=()=>{ask='';const c=cur().c;if(num()>=c)return draw();step(1);const n=num();try{navigator.vibrate?.(n===c?[150,80,150]:n%33?12:60)}catch(e){}};
+$('undo').onclick=()=>{ask='';if(num())step(-1)};
+$('zero').onclick=()=>{const n=num();if(n&&n<cur().c&&ask!=='zero'){ask='zero';return draw()}ask='';s.cnt[key(s.t)]=0;to=pos=0;strand();save()};
+$('bc').onclick=async()=>{const t=JSON.stringify(s);$('bt').value=t;try{await navigator.clipboard.writeText(t);$('bm').textContent='نُسخ المحتوى'}catch(e){$('bt').select();$('bm').textContent='النص جاهز في الخانة للنسخ'}};
+$('br').onclick=()=>{try{const v=JSON.parse($('bt').value);if(!fits(v))throw 0;s={...s,...v};to=pos=num();strand();save();$('bm').textContent='استُعيد المحتوى'}catch(e){$('bm').textContent='النص غير صالح، ولم يتغير شيء'}};
+const fits=v=>v&&['dhikr','dua','note'].every(k=>Array.isArray(v[k])&&v[k].every(o=>o&&typeof o.x==='string'))&&v.dhikr.length>0&&v.cnt&&typeof v.cnt==='object';
+function fresh(){const d=today();if(s.day!==d){if(s.day){s.cnt={};s.sum=0}s.day=d;to=pos=num();strand();save()}}
+function load(){
+  let v=null;try{v=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(fits(v))s={...s,...v};
+  else{ // carry over the first version's counts, dhikr and name
+    let o=null;try{o=JSON.parse(localStorage.getItem('sibha313'))}catch(e){}
+    if(o&&o.d){
+      let d=s.dhikr.find(i=>i.x===o.d);if(!d){d={id:'own',x:String(o.d),c:313};s.dhikr.push(d)}
+      s.cur=d.id;s.t=o.t||0;(o.ns||[o.n||0]).forEach((n,i)=>{n=Math.min(n,d.c);s.cnt[d.id+'-'+i]=n;s.sum+=n});s.all=s.sum;
+      const nm=(o.name||'').trim();if(nm)s.dua[0].x=DUA.replace('فلان',()=>nm);
+    }}
+  const u=s.dua.find(i=>i.id==='u0');if(u)FIX.forEach(([a,b])=>u.x=u.x.replace(a,b));
+  to=pos=num();strand();fresh();save();
+}
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('dlg').open)fresh()});
+load();
+// Home-screen install: Android offers a prompt, iPhone needs the Share menu
+let ask2=null;const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const hid=()=>{try{return localStorage.getItem('noinst')}catch(e){}};
+function offer(t,b){if(app||hid())return;$('im').textContent=t;$('ib').hidden=!b;$('inst').hidden=false}
+if(ios)offer('لتثبيت التطبيق: زر المشاركة في المتصفح، ثم «إضافة إلى الشاشة الرئيسية» (Add to Home Screen)',false);
+else if(/Android/.test(navigator.userAgent))offer('لتثبيت التطبيق: قائمة المتصفح ⋮ ثم «إضافة إلى الشاشة الرئيسية»',false);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask2=e;offer('المسبحة على شاشة الهاتف مثل أي تطبيق',true)});
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('ib').onclick=()=>ask2?.prompt();
+$('ix2').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('noinst','1')}catch(e){}};
+navigator.storage?.persist?.().catch(()=>{});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
