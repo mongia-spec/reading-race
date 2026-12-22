@@ -1,4 +1,4 @@
-const V='misbaha-1',F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-180.png", "amiri-arabic-400-normal.woff2", "amiri-latin-700-normal.woff2", "tajawal-arabic-700-normal.woff2", "tajawal-latin-700-normal.woff2", "amiri-arabic-700-normal.woff2", "tajawal-arabic-500-normal.woff2", "amiri-latin-400-normal.woff2", "tajawal-latin-500-normal.woff2"];
+const V='misbaha-2',F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-180.png", "amiri-arabic-400-normal.woff2", "amiri-latin-700-normal.woff2", "tajawal-arabic-700-normal.woff2", "tajawal-latin-700-normal.woff2", "amiri-arabic-700-normal.woff2", "tajawal-arabic-500-normal.woff2", "amiri-latin-400-normal.woff2", "tajawal-latin-500-normal.woff2"];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('misbaha-')&&n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 // Pages come from the network first so corrections arrive; the cache serves offline
