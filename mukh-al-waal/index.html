@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>مخ الوعل: كتاب يتكلم</title>
+<meta name="claude:search" content="An open storybook whose drawings rise off the page as 3D animals. Aesop introduces himself, a lion, a fox and an ibex act out the Arabic tale of the ibex's brain with a pupil who jumps into the story, then each character asks the reading questions in three levels and the pupil answers. A pop-up book game for a primary classroom, with a fair group picker and stars.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Baloo;src:url(baloo-arabic.woff2);unicode-range:U+0600-06FF,U+200C-200F}
+@font-face{font-family:Baloo;src:url(baloo-latin.woff2);unicode-range:U+0020-007E}
+@font-face{font-family:Naskh;src:url(naskh.woff2)}
+:root{color-scheme:dark;--ink:#2a1a10;--paper:#fff8e8;--lion:#f0a02c;--fox:#f0702a;--ibex:#cf9a5c;--teller:#ffd76a;--kid:#6fd6d2;--ok:#0f7a3d;--no:#b9203a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#a9d3dc linear-gradient(#8fc7d8,#cfe8ee 45%,#f6ead2 62%,#cfa878 100%);color:var(--paper);font:700 20px/1.6 Baloo,Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#ui{position:fixed;inset-inline:0;bottom:0;padding:0 16px 16px;display:grid;justify-items:center;gap:12px}
+#card{width:min(1100px,100%);background:var(--paper);color:var(--ink);border-radius:24px;padding:20px 26px 18px;position:relative;box-shadow:0 10px 40px #0006}
+#who{position:absolute;top:-22px;inset-inline-start:26px;background:var(--c,var(--teller));color:#2a1a10;border-radius:14px;padding:3px 20px;font-size:22px}
+#q{margin:2px 0 0;font:700 clamp(18px,2vw,26px)/1.7 Naskh,serif;color:#0f5b63}
+#txt{margin:4px 0 0;font:700 clamp(23px,2.9vw,40px)/1.85 Naskh,serif;text-wrap:pretty}
+#txt i{font-style:normal;opacity:.18;transition:opacity .15s}#txt i.on{opacity:1}
+#row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
+.go{background:#0f5b63;color:#fff;border-radius:16px;min-height:52px;padding:6px 26px;font-size:22px}
+.soft{background:#eadfc6;color:#2a1a10;border-radius:16px;min-height:52px;padding:6px 20px;font-size:19px}
+#opts{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(3,1fr)}
+#opts.two{grid-template-columns:repeat(2,1fr)!important}
+#opts.three{grid-template-columns:repeat(3,1fr)!important}#opts.three button{background:var(--b);border-color:var(--b);color:#2a1a10}#txt.big{text-align:center;font-size:clamp(32px,4.4vw,60px)}
+#opts button{background:#fff;color:var(--ink);border:3px solid #d9c9a3;border-radius:18px;padding:8px 14px;min-height:62px;font:700 clamp(20px,2vw,29px)/1.6 Naskh,serif}
+#opts button.y,#opts.three button.y{background:var(--ok);border-color:var(--ok);color:#fff}#opts button.n,#opts.three button.n{background:var(--no);border-color:var(--no);color:#fff;animation:sh .45s}
+@keyframes sh{25%,75%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+#top{position:fixed;top:12px;inset-inline:16px;display:flex;justify-content:space-between;align-items:start;gap:10px;pointer-events:none}
+#top>*{pointer-events:auto}
+#lvl,#mute,#score span{white-space:nowrap}
+#lvl{background:#08262fcc;border-radius:14px;padding:4px 18px;font-size:22px}#lvl:empty{display:none}
+#score{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+#score span{background:#08262fcc;border-radius:12px;padding:3px 12px;font-size:18px}#score u{text-decoration:none}#score span.on{background:var(--teller);color:#2a1a10}
+#mute{background:#08262fcc;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-size:16px}
+#start{position:fixed;inset:0;display:grid;align-content:end;justify-items:center;padding-bottom:7vh;gap:10px;text-align:center;background:none;color:#fff;width:100%}
+#start b{font-size:clamp(26px,4.4vw,46px);line-height:1.4;background:#0f5b63;border-radius:22px;padding:10px 34px;box-shadow:0 0 0 0 #ffd76a99;animation:pu 1.8s infinite}
+@keyframes pu{70%,100%{box-shadow:0 0 0 26px #ffd76a00}}
+#start #me{position:absolute;top:max(18px,3vh);inset-inline:16px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;gap:16px;align-items:center;text-align:start;background:#1d2560;border-radius:26px;padding:12px 26px 12px 14px;font-size:clamp(15px,1.7vw,21px);line-height:1.5}
+#me img{width:clamp(66px,8vw,104px);aspect-ratio:1;border-radius:50%;border:3px solid #ffd76a}#me strong{display:block;font-size:clamp(22px,2.8vw,36px);line-height:1.3}#me em{font-style:normal;color:#ffd76a;display:block}
+#sig{margin:8px 0 0;font-size:15px;line-height:1.4;color:#1d2560;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:700px){#start #me{top:70px}#card{padding:18px 16px 12px}#opts{grid-template-columns:1fr;gap:7px}#opts button{min-height:48px;padding:2px 12px}#q{margin:2px 0 0;font:700 clamp(18px,2vw,26px)/1.7 Naskh,serif;color:#0f5b63}
+#txt{line-height:1.7}.go,.soft{min-height:46px;font-size:19px}#lvl{font-size:17px;padding:3px 12px}#score span{font-size:14px;padding:2px 8px}#ui{padding:0 8px 8px}#top{flex-wrap:wrap;inset-inline:8px}#score{order:3;width:100%;justify-content:center;gap:5px}#score u{display:none}}
+@media(prefers-reduced-motion:reduce){#start b,#opts button.n{animation:none}}
+</style></head><body>
+<canvas id="c" aria-label="كتاب مفتوح تخرج منه شخصيات القصة"></canvas>
+<div id="top"><div id="lvl"></div><div id="score"></div><button id="mute">إيقاف الصوت</button></div>
+<div id="ui" hidden><div id="card"><div id="who"></div><p id="q" hidden></p><p id="txt" aria-live="polite"></p><div id="opts"></div><div id="row"></div><p id="sig">إعداد الأستاذة منجية عادل • <bdi>@ostatha.mongia</bdi></p></div></div>
+<button id="start" disabled><span id="me"><img src="me.jpg" alt=""><span><strong>منجية عادل</strong>معلمة وخبيرة تربوية في التعليم والذكاء الاصطناعي<em><bdi>@ostatha.mongia</bdi></em></span></span><b id="sb">يُفتح الكتاب…</b></button>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
